@@ -450,7 +450,7 @@ object RemotePlayHost {
     }
 }
 
-private class StreamTarget(
+internal class StreamTarget(
     val lock: Any = Any(),
     @Volatile var active: Boolean = true,
     val observer: CapturerObserver,
@@ -461,7 +461,7 @@ private class StreamTarget(
 /**
  * Single host-side video/audio capture loop fanned out to all active remote players.
  */
-private class BroadcastPipeline(private val context: Context) {
+internal class BroadcastPipeline(private val context: Context) {
     private val main = Handler(Looper.getMainLooper())
     private val targets = CopyOnWriteArrayList<StreamTarget>()
     private val wifi = RemotePlayWifi(context)
@@ -676,7 +676,7 @@ private class BroadcastPipeline(private val context: Context) {
     }
 }
 
-private class HostSession(
+internal class HostSession(
     val id: Int,
     @Volatile var padSlot: Int,
     private val context: Context,
