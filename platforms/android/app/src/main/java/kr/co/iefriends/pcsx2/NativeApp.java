@@ -685,8 +685,8 @@ public class NativeApp {
 	public static void onPadRumble(int pad, int largeMotor, int smallMotor) {
 		// Remote play: player 2 is on a friend's device, so player 2's rumble goes there and not to
 		// a controller here, whatever this device's vibration setting (the friend's applies there).
-		if (pad == 1 && sRemotePlayer2) {
-			sRemotePlayer2Rumble = (Math.max(0, Math.min(255, largeMotor)) << 8) | Math.max(0, Math.min(255, smallMotor));
+		if (pad >= 0 && pad < sRemotePlayers.length() && sRemotePlayers.get(pad) != 0) {
+			sRemotePlayerRumbles.set(pad, (Math.max(0, Math.min(255, largeMotor)) << 8) | Math.max(0, Math.min(255, smallMotor)));
 			return;
 		}
 		if (!sRumbleEnabled) return;
@@ -761,8 +761,8 @@ public class NativeApp {
 	// exits, nothing roots it, so the GC (very active under a running emulator) could
 	// finalize and release it MID-PLAYBACK — that's why unlock sounds dropped at random
 	// with no error logged. Held from before start() until the completion/error callback.
-	private static final java.util.Set<android.media.MediaPlayer> sActiveSounds =
-			java.util.Collections.synchronizedSet(new java.util.HashSet<>());
+	public static final java.util.concurrent.atomic.AtomicIntegerArray sRemotePlayers = new java.util.concurrent.atomic.AtomicIntegerArray(8);
+	public static final java.util.concurrent.atomic.AtomicIntegerArray sRemotePlayerRumbles = new java.util.concurrent.atomic.AtomicIntegerArray(8);
 
 	/** Volume (0..1) for RA unlock / info / leaderboard-submit sounds. Set from Kotlin
 	 *  (AchievementsViewModel.setSoundVolume) so a slider tames the effect without editing the
