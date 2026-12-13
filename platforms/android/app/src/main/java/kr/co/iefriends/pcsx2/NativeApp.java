@@ -763,6 +763,7 @@ public class NativeApp {
 	// with no error logged. Held from before start() until the completion/error callback.
 	public static final java.util.concurrent.atomic.AtomicIntegerArray sRemotePlayers = new java.util.concurrent.atomic.AtomicIntegerArray(8);
 	public static final java.util.concurrent.atomic.AtomicIntegerArray sRemotePlayerRumbles = new java.util.concurrent.atomic.AtomicIntegerArray(8);
+	private static final java.util.Set<android.media.MediaPlayer> sActiveSounds = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
 	/** Volume (0..1) for RA unlock / info / leaderboard-submit sounds. Set from Kotlin
 	 *  (AchievementsViewModel.setSoundVolume) so a slider tames the effect without editing the
