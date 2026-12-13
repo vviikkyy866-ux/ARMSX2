@@ -1,0 +1,28 @@
+name: Android 4P APK
+on:
+  workflow_dispatch:
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: platforms/android
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - run: yes | sdkmanager "ndk;29.0.14206865" "cmake;3.31.6" >/dev/null || true
+      - run: python3 app/src/main/cpp/3rdparty/shaderc/utils/git-sync-deps
+      - run: rustup target add aarch64-linux-android
+      - run: ./gradlew :app:assembleGithubRelease --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: armsx2-4p-android-apk
+          path: platforms/android/app/build/outputs/apk/github/release/*.apk
